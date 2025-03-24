@@ -13,7 +13,7 @@ for np in namaProduk:
     print(f"{counter}. {np} - Rp. {hargaProduk[counter-1]}")
     index += 1
 
-print("5. Selesai belanja")
+print("\n5. Selesai belanja")
 print("6. Tidak jadi belanja")
 print("7. Hapus produk yang dipilih")
 print("8. Hapus semua produk")
@@ -30,16 +30,17 @@ while True:
         totalBelanja += harga
 
     elif pilihan == 5:  # Selesai belanja
-        print("------------------------------------------------")
-        print("DETAIL BELANJA")
         if produkDipilih:
+            print("------------------------------------------------")
+            print("DETAIL BELANJA")
             for i, (nama, data) in enumerate(produkDipilih.items(), start=1):
                 print(f"{i}. {nama} ×{data['jumlah']} | Rp. {data['jumlah'] * data['harga']}")
-            print(f"\nTotal Belanja anda adalah Rp. {totalBelanja}")
+            print("------------------------------------------------")
+            print(f"Total Belanja anda adalah Rp. {totalBelanja}")
+            print("\nTERIMA KASIH SUDAH BERBELANJA")
         else:
             print("Anda belum memilih produk.")
-        print("TERIMA KASIH SUDAH BERBELANJA")
-        print("------------------------------------------------")
+            continue
         break
 
     elif pilihan == 6:  # Tidak jadi belanja

@@ -69,15 +69,24 @@ while True:
             print("Belum ada produk yang dipilih.")
         else:
             print("Produk yang dipilih:")
-            for i in range(len(produkDipilih)):
-                product = produkDipilih[i]
-                print(f"{i+1}. {product[0]} - Rp. {product[1]}")
-            choice = int(input("Masukkan nomor produk yang ingin dihapus: ")) - 1
+            listProduk = list(produkDipilih.keys())
+            for i, nama in enumerate(listProduk, start=1):
+                print(f"{i}. {nama} ×{produkDipilih[nama]['jumlah']} - Rp. {produkDipilih[nama]['jumlah'] * produkDipilih[nama]['harga']}")
 
-            if 0 <= choice < len(produkDipilih):
-                totalBelanja -= produkDipilih[choice][1]
-                del produkDipilih[choice]
-                print("Produk berhasil dihapus.")
+            hapus = int(input("Masukkan nomor produk yang ingin dihapus: ")) - 1
+            if 0 <= hapus < len(listProduk):
+                namaProdukHapus = listProduk[hapus]
+                jumlahTersedia = produkDipilih[namaProdukHapus]['jumlah']
+                jumlahHapus = int(input(f"Masukkan jumlah yang ingin dihapus (maks {jumlahTersedia}): "))
+
+                if 0 < jumlahHapus <= jumlahTersedia:
+                    totalBelanja -= jumlahHapus * produkDipilih[namaProdukHapus]['harga']
+                    produkDipilih[namaProdukHapus]['jumlah'] -= jumlahHapus
+                    if produkDipilih[namaProdukHapus]['jumlah'] == 0:
+                        del produkDipilih[namaProdukHapus]
+                    print(f"✔ {jumlahHapus} {namaProdukHapus} telah dihapus.")
+                else:
+                    print("Jumlah tidak valid.")
             else:
                 print("Nomor tidak valid.")
 

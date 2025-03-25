@@ -1,4 +1,4 @@
-hargaProduk = [32000, 13000, 15000, 11000]
+hargaProduk = [32000,13000,15000, 11000]
 namaProduk = ["Sunco", "So Klin", "Sun Light", "Mie Telor"]
 counter = 0
 index = 0
@@ -10,16 +10,15 @@ print("DAFTAR PRODUK HARI INI :")
 
 for np in namaProduk:
     counter += 1
-    print(f"{counter}. {np} - Rp. {hargaProduk[counter-1]} ")
+    print(f"{counter}, {np} - Rp. {hargaProduk[counter-1]} ")
     index += 1
 
 print("5. Selesai belanja")
 print("6. Gak jadi belanja deh")
 print("7. Hapus produk yang dipilih")
-print("8. Hapus semua produk")
 
 while True:
-    pilihan = int(input("Mau belanja apa hari ini (1/2/3/4/5/6/7/8)? "))
+    pilihan = int(input("Mau belanja apa hari ini (1/2/3/4/5/6/7)? "))
 
     if pilihan == 1:
         totalBelanja += hargaProduk[0]
@@ -37,18 +36,18 @@ while True:
         totalBelanja += hargaProduk[3]
         produkDipilih.append((namaProduk[3], hargaProduk[3]))
 
-    elif pilihan == 5:  # Selesai belanja
+    elif pilihan == 5:
         print("------------------------------------------------")
         print("Detail Belanja Anda:")
-        belanja_summary = {}  # Simpan jumlah & subtotal tiap produk
 
+        belanja_summary = {}  # Simpan jumlah & subtotal tiap produk
+        
         for nama, harga in produkDipilih:
             belanja_summary[nama] = belanja_summary.get(nama, 0) + harga
 
         for nama, subtotal in belanja_summary.items():
             jumlah = subtotal // hargaProduk[namaProduk.index(nama)]  # Hitung jumlah barang
-            print(f"{i}. {nama} x{jumlah} | Rp. {subtotal}")
-
+            print(f"- {nama} x{jumlah} | Rp. {subtotal}")
 
         print("------------------------------------------------")
         print(f"Total Belanja anda adalah Rp. {totalBelanja}\n")
@@ -57,10 +56,10 @@ while True:
 
     elif pilihan == 6:
         print("------------------------------------------------")
-        print("Anda tidak jadi berbelanja")
+        print("Anda tidak jadi berberlanja")
         break
 
-    elif pilihan == 7:  # Hapus produk yang dipilih
+    elif pilihan == 7:
         if not produkDipilih:
             print("Belum ada produk yang dipilih.")
         else:
@@ -74,18 +73,8 @@ while True:
                 totalBelanja -= produkDipilih[choice][1]
                 del produkDipilih[choice]
                 print("Produk berhasil dihapus.")
-                if not produkDipilih:  # Jika tidak ada produk tersisa
-                    print("Keranjang belanja sudah kosong.")
             else:
                 print("Nomor tidak valid.")
-
-    elif pilihan == 8:  # Hapus semua produk
-        if produkDipilih:
-            produkDipilih.clear()
-            totalBelanja = 0
-            print("✔ Semua produk telah dihapus dari keranjang.")
-        else:
-            print("Keranjang belanja sudah kosong.")
 
     else:
         print("Mohon maaf pilihan tidak tersedia")

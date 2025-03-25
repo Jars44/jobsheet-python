@@ -21,27 +21,27 @@ print("8. Hapus semua produk")
 while True:
     pilihan = int(input("Mau belanja apa hari ini (1/2/3/4/5/6/7/8)? "))
 
-    if pilihan == 1:  # Pilihan 1
+    if pilihan == 1:
         totalBelanja += hargaProduk[0]
         produkDipilih["Sunco"] = produkDipilih.get("Sunco", {'harga': hargaProduk[0], 'jumlah': 0})
         produkDipilih["Sunco"]['jumlah'] += 1
 
-    elif pilihan == 2:  # Pilihan 2
+    elif pilihan == 2:
         totalBelanja += hargaProduk[1]
         produkDipilih["So Klin"] = produkDipilih.get("So Klin", {'harga': hargaProduk[1], 'jumlah': 0})
         produkDipilih["So Klin"]['jumlah'] += 1
 
-    elif pilihan == 3:  # Pilihan 3
+    elif pilihan == 3:
         totalBelanja += hargaProduk[2]
         produkDipilih["Sun Light"] = produkDipilih.get("Sun Light", {'harga': hargaProduk[2], 'jumlah': 0})
         produkDipilih["Sun Light"]['jumlah'] += 1
 
-    elif pilihan == 4:  # Pilihan 4
+    elif pilihan == 4:
         totalBelanja += hargaProduk[3]
         produkDipilih["Mie Telor"] = produkDipilih.get("Mie Telor", {'harga': hargaProduk[3], 'jumlah': 0})
         produkDipilih["Mie Telor"]['jumlah'] += 1
 
-    elif pilihan == 5:  # Selesai belanja
+    elif pilihan == 5:
         if produkDipilih:
             print("------------------------------------------------")
             print("DETAIL BELANJA")
@@ -55,12 +55,12 @@ while True:
             continue
         break
 
-    elif pilihan == 6:  # Tidak jadi belanja
+    elif pilihan == 6:
         print("------------------------------------------------")
         print("Anda tidak jadi berbelanja")
         break
 
-    elif pilihan == 7:  # Hapus produk tertentu
+    elif pilihan == 7:
         if not produkDipilih:
             print("Belum ada produk yang dipilih.")
         else:
@@ -85,7 +85,7 @@ while True:
             else:
                 print("Nomor tidak valid.")
 
-    elif pilihan == 8:  # Hapus semua produk
+    elif pilihan == 8:
         if produkDipilih:
             produkDipilih.clear()
             totalBelanja = 0

@@ -1,43 +1,45 @@
 antrian = []
 catatan_harian = []
 
-
-def register_patient():
+# Menambahkan pasien baru ke dalam antrian.
+def daftar_pasien():
     nama = input("Masukkan nama pasien: ")
     umur = int(input("Masukkan umur pasien: "))
     antrian.append({"nama": nama, "umur": umur})
     print(f"{nama} telah ditambahkan ke dalam antrian.\n")
 
-def call_patient():
+# Memanggil pasien berikutnya dalam antrian untuk pemeriksaan.
+def panggil_pasien():
     if antrian:
         pasien = antrian.pop(0)
         print(f"Memanggil {pasien['nama']} untuk pemeriksaan...")
-        process_examination(pasien)
+        proses_pemeriksaan(pasien)
     else:
         print("Tidak ada pasien dalam antrian.\n")
 
-def process_examination(patient):
+# Memproses hasil pemeriksaan pasien dan mencatat status serta biaya.
+def proses_pemeriksaan(pasien):
     print("Hasil Pemeriksaan:")
     print("1. Rawat Jalan")
     print("2. Rawat Inap")
-    choice = input("Pilih jenis perawatan (1/2): ")
+    pilihan = input("Pilih jenis perawatan (1/2): ")
 
-    if choice == "1":
-        patient["status"] = "Rawat Jalan"
-        patient["biaya"] = int(input("Masukkan biaya pemeriksaan: "))
-    elif choice == "2":
-        patient["status"] = "Rawat Inap"
-        patient["biaya"] = 0  # Payment will be handled separately
+    if pilihan == "1":
+        pasien["status"] = "Rawat Jalan"
+        pasien["biaya"] = int(input("Masukkan biaya pemeriksaan: "))
+    elif pilihan == "2":
+        pasien["status"] = "Rawat Inap"
+        pasien["biaya"] = 0  # Pembayaran akan ditangani terpisah
     else:
         print("Pilihan tidak valid, dianggap Rawat Jalan.")
-        patient["status"] = "Rawat Jalan"
-        patient["biaya"] = int(input("Masukkan biaya pemeriksaan: "))
+        pasien["status"] = "Rawat Jalan"
+        pasien["biaya"] = int(input("Masukkan biaya pemeriksaan: "))
 
-    catatan_harian.append(patient)
-    print(f"{patient['nama']} terdaftar sebagai {patient['status']}.\n")
+    catatan_harian.append(pasien)
+    print(f"{pasien['nama']} terdaftar sebagai {pasien['status']}.\n")
 
-# Function to Display Daily Patient Records
-def display_daily_records():
+# Menampilkan rekap pasien yang diperiksa hari ini.
+def tampilkan_rekap_harian():
     if catatan_harian:
         print("\nRekap Pasien Hari Ini:")
         for p in catatan_harian:
@@ -45,8 +47,8 @@ def display_daily_records():
     else:
         print("Belum ada pasien yang diperiksa hari ini.\n")
 
-# Function to Display Current Queue
-def display_queue():
+# Menampilkan daftar pasien yang sedang dalam antrian.
+def tampilkan_antrian():
     if antrian:
         print("\nPasien dalam antrian:")
         for p in antrian:
@@ -54,7 +56,7 @@ def display_queue():
     else:
         print("Tidak ada pasien dalam antrian.\n")
 
-# Main Menu
+# Menampilkan menu utama sistem informasi rumah sakit dan menangani input pengguna.
 def menu():
     while True:
         print("\nSistem Informasi Rumah Sakit")
@@ -64,21 +66,19 @@ def menu():
         print("4. Tampilkan Data Antrian")
         print("5. Keluar")
         
-        choice = input("Pilih menu (1-5): ")
+        pilihan = input("Pilih menu (1-5): ")
 
-        if choice == "1":
-            register_patient()
-        elif choice == "2":
-            call_patient()
-        elif choice == "3":
-            display_daily_records()
-        elif choice == "4":
-            display_queue()
-        elif choice == "5":
+        if pilihan == "1":
+            daftar_pasien()
+        elif pilihan == "2":
+            panggil_pasien()
+        elif pilihan == "3":
+            tampilkan_rekap_harian()
+        elif pilihan == "4":
+            tampilkan_antrian()
+        elif pilihan == "5":
             print("Terima kasih telah menggunakan sistem ini.")
             break
         else:
             print("Pilihan tidak valid, coba lagi.\n")
 
-# Run the Menu
-menu()

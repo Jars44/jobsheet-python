@@ -1,3 +1,5 @@
+import time
+
 antrian = []
 catatan_harian = []
 
@@ -31,9 +33,8 @@ def proses_pemeriksaan(pasien):
     pasien["status"] = "Rawat Inap"
     pasien["biaya"] = 0  # Pembayaran akan ditangani terpisah
   else:
-    print("Pilihan tidak valid, dianggap Rawat Jalan.")
-    pasien["status"] = "Rawat Jalan"
-    pasien["biaya"] = int(input("Masukkan biaya pemeriksaan: "))
+    print("Pilihan tidak valid")
+    return
 
   catatan_harian.append(pasien)
   print(f"{pasien['nama']} terdaftar sebagai {pasien['status']}.\n")
@@ -59,14 +60,14 @@ def tampilkan_antrian():
 # Menampilkan menu utama sistem informasi rumah sakit dan menangani input pengguna.
 def menu():
   while True:
-    print("\nSistem Informasi Rumah Sakit")
+    print("Sistem Informasi Rumah Sakit")
     print("1. Tambah Pasien ke Antrian")
     print("2. Panggil Pasien untuk Pemeriksaan")
     print("3. Tampilkan Rekap Pasien Hari Ini")
     print("4. Tampilkan Data Antrian")
     print("5. Keluar")
 
-    pilihan = input("Pilih menu (1-5): ")
+    pilihan = input("\nPilih menu (1-5): ")
 
     if pilihan == "1":
       daftar_pasien()
@@ -82,3 +83,5 @@ def menu():
     else:
       print("Pilihan tidak valid, coba lagi.\n")
 
+    time.sleep(1.5)
+menu()

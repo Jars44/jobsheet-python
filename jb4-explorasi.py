@@ -2,9 +2,6 @@ import time
 
 daftar_siswa = []
 
-def delay():
-  time.sleep(1.5)
-
 def tambah_siswa(daftar_siswa):
   nama = input("Masukkan nama siswa: ")
   kelas = input("Masukkan kelas siswa: ")
@@ -90,27 +87,23 @@ while True:
   print("5. Ganti Siswa")
   print("0. Keluar")
 
-  pilihan = input("Masukkan pilihan Anda: ")
+  pilihan = input("\nMasukkan pilihan Anda: ")
 
   if pilihan == "1":
     daftar_siswa = tambah_siswa(daftar_siswa)
-    delay()
   elif pilihan == "2":
     tampilkan_siswa(daftar_siswa)
-    delay()
   elif pilihan == "3":
     nama_dihapus = input("Masukkan nama siswa yang akan dihapus: ")
     daftar_siswa = hapus_siswa(daftar_siswa, nama_dihapus)
-    delay()
   elif pilihan == "4":
     nama = input("Masukkan nama siswa: ")
     cari_siswa(daftar_siswa, nama)
-    delay()
   elif pilihan == "5":
     nama = input("Masukkan nama siswa yang akan diganti datanya: ")
     daftar_siswa = update_siswa(daftar_siswa, nama)
-    delay()
   elif pilihan == "0":
     break
   else:
     print("Pilihan tidak valid. Silakan coba lagi.")
+  time.sleep(1.5)

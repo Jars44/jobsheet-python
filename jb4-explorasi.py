@@ -38,6 +38,11 @@ def tampilkan_siswa(daftar_siswa):
   for siswa in daftar_siswa:
     print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
   print("-" * 33)
+  back = input("Tekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+  if back == "" or back == "99":
+    print("Kembali ke menu utama...")
+    delay()
+    return
 
 def hapus_siswa(daftar_siswa, nama_dihapus):
   for i in range(len(daftar_siswa)):
@@ -57,9 +62,12 @@ def cari_siswa(daftar_siswa, nama):
       print("-" * 33)
       print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
       print("-" * 33)
-      return siswa
+      back = input("Tekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+      if back == "" or back == "99":
+        print("Kembali ke menu utama...")
+        delay()
+        return
   print(f"Siswa dengan nama {nama} tidak ditemukan.")
-  return None
 
 def ganti_siswa(daftar_siswa, nama):
   # Implementasi fungsi ganti_siswa untuk mengganti data siswa berdasarkan nama
@@ -116,7 +124,6 @@ while True:
   elif pilihan == "4":
     nama = input("Masukkan nama siswa: ")
     cari_siswa(daftar_siswa, nama)
-    delay()
   elif pilihan == "5":
     nama = input("Masukkan nama siswa yang akan diganti datanya: ")
     daftar_siswa = ganti_siswa(daftar_siswa, nama)

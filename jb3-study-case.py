@@ -23,12 +23,12 @@ def daftar_pasien():
   nama = input("Masukkan nama pasien: ")
   umur = int(input("Masukkan umur pasien: "))
   urgensi_input = input("Apakah pasien memiliki kondisi khusus (urgensi)? (y/n): ").lower()
-  urgensi = True if urgensi_input == 'y' else False
+  urgensi = "Ya" if urgensi_input == 'y' else "Tidak"
 
   print("Pilih dokter spesialis:")
   for i, dokter in enumerate(daftar_dokter_spesialis, start=1):
     print(f"{i}. {dokter}")
-  pilihan_dokter = int(input("Masukkan nomor dokter spesialis yang dipilih: (1-8) \n(ketik '0' untuk umum): "))
+  pilihan_dokter = int(input("\nMasukkan nomor dokter spesialis yang dipilih: (1-8) \n(ketik '0' untuk umum): "))
   if 1 <= pilihan_dokter <= len(daftar_dokter_spesialis):
     dokter = daftar_dokter_spesialis[pilihan_dokter - 1]
   elif pilihan_dokter == 0:
@@ -46,15 +46,15 @@ def daftar_pasien():
   else:
     antrian.append(pasien_baru)  # Pasien biasa masuk antrian di akhir
 
-  print(f"{nama} telah ditambahkan ke dalam antrian dengan dokter {dokter}.\n")
+  print(f"\n{nama} telah ditambahkan ke dalam antrian dengan dokter {dokter}.")
 
 # Memanggil pasien berikutnya dalam antrian untuk pemeriksaan.
 def panggil_pasien():
   if not antrian:
-    print("Tidak ada pasien dalam antrian.\n")
+    print("\nTidak ada pasien dalam antrian.")
     return
   pasien = antrian.pop(0)
-  print(f"Memanggil {pasien['nama']} untuk pemeriksaan...")
+  print(f"\nMemanggil {pasien['nama']} untuk pemeriksaan...")
   proses_pemeriksaan(pasien)
 
 # Memproses hasil pemeriksaan pasien dan mencatat status serta biaya.
@@ -72,35 +72,41 @@ def proses_pemeriksaan(pasien):
     biaya_rawat_inap = int(input("Masukkan biaya rawat inap: "))
     pasien["biaya"] = biaya_rawat_inap
   else:
-    print("Pilihan tidak valid")
+    print("\nPilihan tidak valid")
     return 
 
-  back = input("Tekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
-  if back == "" or back == "99":
-    print("Kembali ke menu utama...")
-    delay()
-    return
-  else:
-    catatan_harian.append(pasien)
-    print(f"{pasien['nama']} terdaftar sebagai {pasien['status']}.\n")
+  catatan_harian.append(pasien)
+  print(f"\n{pasien['nama']} terdaftar sebagai {pasien['status']}.")
 
 # Menampilkan rekap pasien yang diperiksa hari ini.
 def tampilkan_rekap_harian():
   if not catatan_harian:
-    print("Belum ada pasien yang diperiksa hari ini.\n")
+    print("\nBelum ada pasien yang diperiksa hari ini.")
     return
   print("\nRekap Pasien Hari Ini:")
   for p in catatan_harian:
     print(f"Nama: {p['nama']}, Umur: {p['umur']}, Status: {p['status']}, Biaya: {p.get('biaya', 'N/A')}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")
 
+  back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+  if back == "" or back == "99":
+    print("Kembali ke menu utama...")
+    delay()
+    return
+
 # Menampilkan daftar pasien yang sedang dalam antrian.
 def tampilkan_antrian():
   if not antrian:
-    print("Tidak ada pasien dalam antrian.\n")
+    print("\nTidak ada pasien dalam antrian.")
     return
   print("\nPasien dalam antrian:")
   for p in antrian:
     print(f"Nama: {p['nama']}, Umur: {p['umur']}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")
+
+  back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+  if back == "" or back == "99":
+    print("Kembali ke menu utama...")
+    delay()
+    return
 
 # Menampilkan menu utama sistem informasi rumah sakit dan menangani input pengguna.
 def menu():

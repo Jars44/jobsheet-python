@@ -12,33 +12,35 @@ def tambah_siswa(daftar_siswa):
   # Cek duplikat nama dan kelas (case insensitive)
   for siswa in daftar_siswa:
     if siswa["nama"].lower() == nama.lower() and siswa["kelas"].lower() == kelas.lower():
-      print(f"Siswa dengan nama {nama} dan kelas {kelas} sudah ada. Tidak bisa menambahkan duplikat.")
+      print(f"\nSiswa dengan nama {nama} dan kelas {kelas} sudah ada. Tidak bisa menambahkan duplikat.")
       return daftar_siswa
 
   try:
     nilai = int(input("Masukkan nilai siswa: "))
   except ValueError:
-    print("Input nilai tidak valid. Harap masukkan angka.") 
+    print("\nInput nilai tidak valid. Harap masukkan angka.") 
     return daftar_siswa
 
   siswa_baru = {"nama": nama, "kelas": kelas, "nilai": nilai}
   daftar_siswa.append(siswa_baru)
-  print(f"Siswa {nama} berhasil ditambahkan.")
+  print(f"\nSiswa {nama} berhasil ditambahkan.")
   return daftar_siswa
 
 def tampilkan_siswa(daftar_siswa):
   if not daftar_siswa:
-    print("Belum ada data siswa.")
+    print("\nBelum ada data siswa.")
+    delay()
     return
 
-  print("Data Siswa:")
+  print("\nData Siswa:")
   print("-" * 33)
   print("{:<15} {:<10} {:<5}".format("Nama", "Kelas", "Nilai"))
   print("-" * 33)
   for siswa in daftar_siswa:
     print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
   print("-" * 33)
-  back = input("Tekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+
+  back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
   if back == "" or back == "99":
     print("Kembali ke menu utama...")
     delay()
@@ -48,35 +50,35 @@ def hapus_siswa(daftar_siswa, nama_dihapus):
   for i in range(len(daftar_siswa)):
     if daftar_siswa[i]["nama"].lower() == nama_dihapus.lower():
       del daftar_siswa[i]
-      print(f"Siswa dengan nama {nama_dihapus} berhasil dihapus.")
+      print(f"\nSiswa dengan nama {nama_dihapus} berhasil dihapus.")
       return daftar_siswa
-  print(f"Siswa dengan nama {nama_dihapus} tidak ditemukan.")
+  print(f"\nSiswa dengan nama {nama_dihapus} tidak ditemukan.")
   return daftar_siswa
 
 def cari_siswa(daftar_siswa, nama):
   for siswa in daftar_siswa:
     if siswa["nama"].lower() == nama.lower():
-      print(f"Siswa dengan nama {nama} ditemukan:")
+      print(f"\nSiswa dengan nama {nama} ditemukan:")
       print("-" * 33)
       print("{:<15} {:<10} {:<5}".format("Nama", "Kelas", "Nilai"))
       print("-" * 33)
       print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
       print("-" * 33)
-      back = input("Tekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+      back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
       if back == "" or back == "99":
         print("Kembali ke menu utama...")
         delay()
         return daftar_siswa
       else:
         return daftar_siswa
-  print(f"Siswa dengan nama {nama} tidak ditemukan.")
+  print(f"\nSiswa dengan nama {nama} tidak ditemukan.")
   return daftar_siswa
 
 def ganti_siswa(daftar_siswa, nama):
   # Implementasi fungsi ganti_siswa untuk mengganti data siswa berdasarkan nama
   for i in range(len(daftar_siswa)):
     if daftar_siswa[i]["nama"].lower() == nama.lower():
-      print(f"Data siswa dengan nama {nama} ditemukan. Masukkan data baru:")
+      print(f"\nData siswa dengan nama {nama} ditemukan. Masukkan data baru:")
       nama_baru = input("Nama baru (kosongkan jika tidak diubah): ")
       kelas_baru = input("Kelas baru (kosongkan jika tidak diubah): ")
       nilai_baru = input("Nilai baru (kosongkan jika tidak diubah): ")
@@ -89,19 +91,19 @@ def ganti_siswa(daftar_siswa, nama):
         try:
           daftar_siswa[i]["nilai"] = int(nilai_baru)
         except ValueError:
-          print("Input nilai tidak valid. Nilai tidak diubah.")
-      print(f"Data siswa dengan nama {nama} berhasil diperbarui.")
+          print("\nInput nilai tidak valid. Nilai tidak diubah.")
+      print(f"\nData siswa dengan nama {nama} berhasil diperbarui.")
       return daftar_siswa
-  print(f"Siswa dengan nama {nama} tidak ditemukan.")
+  print(f"\nSiswa dengan nama {nama} tidak ditemukan.")
   return daftar_siswa
 
 def hitung_rata_rata(daftar_siswa):
   if not daftar_siswa:
-    print("Belum ada data siswa untuk menghitung rata-rata.")
+    print("\nBelum ada data siswa untuk menghitung rata-rata.")
     return
   total_nilai = sum(siswa["nilai"] for siswa in daftar_siswa)
   rata_rata = total_nilai / len(daftar_siswa)
-  print(f"Rata-rata nilai siswa adalah: {rata_rata:.2f}")
+  print(f"\nRata-rata nilai siswa adalah: {rata_rata:.2f}")
 
 while True:
   print("Menu Manajemen Data Siswa:")
@@ -138,4 +140,4 @@ while True:
     print("Terima kasih telah menggunakan sistem ini.")
     break
   else:
-    print("Pilihan tidak valid. Silakan coba lagi.")
+    print("Pilihan tidak valid. Silakan coba lagi.\n")

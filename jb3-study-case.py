@@ -15,6 +15,9 @@ daftar_dokter_spesialis = [
     "Dokter Spesialis Bedah",
 ]
 
+def delay():
+  time.sleep(1.5)
+
 # Menambahkan pasien baru ke dalam antrian.
 def daftar_pasien():
   nama = input("Masukkan nama pasien: ")
@@ -47,12 +50,12 @@ def daftar_pasien():
 
 # Memanggil pasien berikutnya dalam antrian untuk pemeriksaan.
 def panggil_pasien():
-  if antrian:
-    pasien = antrian.pop(0)
-    print(f"Memanggil {pasien['nama']} untuk pemeriksaan...")
-    proses_pemeriksaan(pasien)
-  else:
+  if not antrian:
     print("Tidak ada pasien dalam antrian.\n")
+    return
+  pasien = antrian.pop(0)
+  print(f"Memanggil {pasien['nama']} untuk pemeriksaan...")
+  proses_pemeriksaan(pasien)
 
 # Memproses hasil pemeriksaan pasien dan mencatat status serta biaya.
 def proses_pemeriksaan(pasien):
@@ -70,28 +73,34 @@ def proses_pemeriksaan(pasien):
     pasien["biaya"] = biaya_rawat_inap
   else:
     print("Pilihan tidak valid")
-    return
+    return 
 
-  catatan_harian.append(pasien)
-  print(f"{pasien['nama']} terdaftar sebagai {pasien['status']}.\n")
+  back = input("Tekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
+  if back == "" or back == "99":
+    print("Kembali ke menu utama...")
+    delay()
+    return
+  else:
+    catatan_harian.append(pasien)
+    print(f"{pasien['nama']} terdaftar sebagai {pasien['status']}.\n")
 
 # Menampilkan rekap pasien yang diperiksa hari ini.
 def tampilkan_rekap_harian():
-  if catatan_harian:
-    print("\nRekap Pasien Hari Ini:")
-    for p in catatan_harian:
-      print(f"Nama: {p['nama']}, Umur: {p['umur']}, Status: {p['status']}, Biaya: {p.get('biaya', 'N/A')}, Urgensi: {p.get('urgensi', False)}, Dokter Spesialis: {p.get('dokter_spesialis', 'Umum')}")
-  else:
+  if not catatan_harian:
     print("Belum ada pasien yang diperiksa hari ini.\n")
+    return
+  print("\nRekap Pasien Hari Ini:")
+  for p in catatan_harian:
+    print(f"Nama: {p['nama']}, Umur: {p['umur']}, Status: {p['status']}, Biaya: {p.get('biaya', 'N/A')}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")
 
 # Menampilkan daftar pasien yang sedang dalam antrian.
 def tampilkan_antrian():
-  if antrian:
-    print("\nPasien dalam antrian:")
-    for p in antrian:
-      print(f"Nama: {p['nama']}, Umur: {p['umur']}, Urgensi: {p.get('urgensi', False)}, Dokter Spesialis: {p.get('dokter_spesialis', 'Umum')}")
-  else:
+  if not antrian:
     print("Tidak ada pasien dalam antrian.\n")
+    return
+  print("\nPasien dalam antrian:")
+  for p in antrian:
+    print(f"Nama: {p['nama']}, Umur: {p['umur']}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")
 
 # Menampilkan menu utama sistem informasi rumah sakit dan menangani input pengguna.
 def menu():
@@ -107,8 +116,10 @@ def menu():
 
     if pilihan == "1":
       daftar_pasien()
+      delay()
     elif pilihan == "2":
       panggil_pasien()
+      delay()
     elif pilihan == "3":
       tampilkan_rekap_harian()
     elif pilihan == "4":
@@ -119,5 +130,4 @@ def menu():
     else:
       print("Pilihan tidak valid, coba lagi.\n")
 
-    time.sleep(1.5)
 menu()

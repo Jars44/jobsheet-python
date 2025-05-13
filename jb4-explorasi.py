@@ -2,6 +2,9 @@ import time
 
 daftar_siswa = []
 
+def delay():
+  time.sleep(1.5)
+
 def tambah_siswa(daftar_siswa):
   nama = input("Masukkan nama siswa: ")
   kelas = input("Masukkan kelas siswa: ")
@@ -13,10 +16,10 @@ def tambah_siswa(daftar_siswa):
       return daftar_siswa
 
   try:
-    nilai = int(input("Masukkan nilai siswa: "))
+    nilai = input("Masukkan nilai siswa: ")
   except ValueError:
     print("Input nilai tidak valid. Harap masukkan angka.") 
-    return daftar_siswa # Tidak menambahkan siswa jika input nilai salah
+    return daftar_siswa
 
   siswa_baru = {"nama": nama, "kelas": kelas, "nilai": nilai}
   daftar_siswa.append(siswa_baru)
@@ -49,14 +52,17 @@ def cari_siswa(daftar_siswa, nama):
   for siswa in daftar_siswa:
     if siswa["nama"].lower() == nama.lower():
       print(f"Siswa dengan nama {nama} ditemukan:")
+      print("-" * 33)
       print("{:<15} {:<10} {:<5}".format("Nama", "Kelas", "Nilai"))
+      print("-" * 33)
       print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
+      print("-" * 33)
       return siswa
   print(f"Siswa dengan nama {nama} tidak ditemukan.")
   return None
 
-def update_siswa(daftar_siswa, nama):
-  # Implementasi fungsi update_siswa untuk mengganti data siswa berdasarkan nama
+def ganti_siswa(daftar_siswa, nama):
+  # Implementasi fungsi ganti_siswa untuk mengganti data siswa berdasarkan nama
   for i in range(len(daftar_siswa)):
     if daftar_siswa[i]["nama"].lower() == nama.lower():
       print(f"Data siswa dengan nama {nama} ditemukan. Masukkan data baru:")
@@ -78,6 +84,14 @@ def update_siswa(daftar_siswa, nama):
   print(f"Siswa dengan nama {nama} tidak ditemukan.")
   return daftar_siswa
 
+def hitung_rata_rata(daftar_siswa):
+  if not daftar_siswa:
+    print("Belum ada data siswa untuk menghitung rata-rata.")
+    return
+  total_nilai = sum(siswa["nilai"] for siswa in daftar_siswa)
+  rata_rata = total_nilai / len(daftar_siswa)
+  print(f"Rata-rata nilai siswa adalah: {rata_rata:.2f}")
+
 while True:
   print("Menu Manajemen Data Siswa:")
   print("1. Tambah Siswa")
@@ -85,25 +99,32 @@ while True:
   print("3. Hapus Siswa")
   print("4. Cari Siswa")
   print("5. Ganti Siswa")
+  print("6. Hitung Rata-rata Nilai")
   print("0. Keluar")
 
   pilihan = input("\nMasukkan pilihan Anda: ")
 
   if pilihan == "1":
     daftar_siswa = tambah_siswa(daftar_siswa)
+    delay()
   elif pilihan == "2":
     tampilkan_siswa(daftar_siswa)
   elif pilihan == "3":
     nama_dihapus = input("Masukkan nama siswa yang akan dihapus: ")
     daftar_siswa = hapus_siswa(daftar_siswa, nama_dihapus)
+    delay()
   elif pilihan == "4":
     nama = input("Masukkan nama siswa: ")
     cari_siswa(daftar_siswa, nama)
+    delay()
   elif pilihan == "5":
     nama = input("Masukkan nama siswa yang akan diganti datanya: ")
-    daftar_siswa = update_siswa(daftar_siswa, nama)
+    daftar_siswa = ganti_siswa(daftar_siswa, nama)
+    delay()
+  elif pilihan == "6":
+    hitung_rata_rata(daftar_siswa)
+    delay()
   elif pilihan == "0":
     break
   else:
     print("Pilihan tidak valid. Silakan coba lagi.")
-  time.sleep(1.5)

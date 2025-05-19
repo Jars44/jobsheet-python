@@ -19,7 +19,6 @@ def tambah_siswa(daftar_siswa):
     nilai = int(input("Masukkan nilai siswa: "))
   except ValueError:
     print("\nInput nilai tidak valid. Harap masukkan angka.") 
-    return daftar_siswa
 
   siswa_baru = {"nama": nama, "kelas": kelas, "nilai": nilai}
   daftar_siswa.append(siswa_baru)
@@ -74,12 +73,10 @@ def cari_siswa(daftar_siswa, nama):
         print("Kembali ke menu utama...")
         delay()
         return daftar_siswa
-      else:
-        return daftar_siswa
   print(f"\nSiswa dengan nama {nama} tidak ditemukan.")
   return daftar_siswa
 
-def ganti_siswa(daftar_siswa, nama):
+def update_siswa(daftar_siswa, nama):
   # Implementasi fungsi ganti_siswa untuk mengganti data siswa berdasarkan nama
   for i in range(len(daftar_siswa)):
     if daftar_siswa[i]["nama"].lower() == nama.lower():
@@ -106,6 +103,7 @@ def hitung_rata_rata(daftar_siswa):
   if not daftar_siswa:
     print("\nBelum ada data siswa untuk menghitung rata-rata.")
     return
+
   total_nilai = sum(siswa["nilai"] for siswa in daftar_siswa)
   rata_rata = total_nilai / len(daftar_siswa)
   print(f"\nRata-rata nilai siswa adalah: {rata_rata:.2f}")
@@ -136,7 +134,7 @@ while True:
     cari_siswa(daftar_siswa, nama)
   elif pilihan == "5":
     nama = input("Masukkan nama siswa yang akan diganti datanya: ")
-    daftar_siswa = ganti_siswa(daftar_siswa, nama)
+    daftar_siswa = update_siswa(daftar_siswa, nama)
     delay()
   elif pilihan == "6":
     hitung_rata_rata(daftar_siswa)
@@ -145,4 +143,5 @@ while True:
     print("Terima kasih telah menggunakan sistem ini.")
     break
   else:
-    print("Pilihan tidak valid. Silakan coba lagi.\n")
+    print("\nPilihan tidak valid. Silakan coba lagi.")
+    delay()

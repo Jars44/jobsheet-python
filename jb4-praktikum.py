@@ -1,19 +1,19 @@
-#* 1
+# #* 1
 # def namaFungsi(): # mendefinisikan fungsi
 #   print("Hello World") # badan / blok fungsi
 
 # namaFungsi() # memanggil fungsi
 
-#* 2
+# #* 2
 # def pembukaan():
 #   print("=======================================")
 #   print("Selamat datang di PT SIDO MAKMUR SELALU")
 #   print("=======================================\n")
 #   print("Hai, Admin.. ")
 
-# pembukaan()
+# pembukaan() #memanggil fungsi
 
-#* 3
+# #* 3
 # def pembukaan(namaPT, namaAdmin):
 #   print("============================")
 #   print(f"Selamat datang di PT {namaPT}")

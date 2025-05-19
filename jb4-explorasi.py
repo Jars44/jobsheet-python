@@ -46,7 +46,12 @@ def tampilkan_siswa(daftar_siswa):
     delay()
     return daftar_siswa
 
-def hapus_siswa(daftar_siswa, nama_dihapus):
+def hapus_siswa(daftar_siswa):
+  if not daftar_siswa:
+    print("\nBelum ada data siswa.")
+    delay()
+    return
+
   for i in range(len(daftar_siswa)):
     if daftar_siswa[i]["nama"].lower() == nama_dihapus.lower():
       del daftar_siswa[i]
@@ -124,7 +129,7 @@ while True:
     tampilkan_siswa(daftar_siswa)
   elif pilihan == "3":
     nama_dihapus = input("Masukkan nama siswa yang akan dihapus: ")
-    daftar_siswa = hapus_siswa(daftar_siswa, nama_dihapus)
+    daftar_siswa = hapus_siswa(daftar_siswa)
     delay()
   elif pilihan == "4":
     nama = input("Masukkan nama siswa: ")

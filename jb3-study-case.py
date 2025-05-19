@@ -47,12 +47,14 @@ def daftar_pasien():
     antrian.append(pasien_baru)  # Pasien biasa masuk antrian di akhir
 
   print(f"\n{nama} telah ditambahkan ke dalam antrian dengan dokter {dokter}.")
+  return pasien_baru
 
 # Memanggil pasien berikutnya dalam antrian untuk pemeriksaan.
 def panggil_pasien():
   if not antrian:
     print("\nTidak ada pasien dalam antrian.")
     return
+
   pasien = antrian.pop(0)
   print(f"\nMemanggil {pasien['nama']} untuk pemeriksaan...")
   proses_pemeriksaan(pasien)
@@ -73,7 +75,7 @@ def proses_pemeriksaan(pasien):
     pasien["biaya"] = biaya_rawat_inap
   else:
     print("\nPilihan tidak valid")
-    return 
+    return pasien
 
   catatan_harian.append(pasien)
   print(f"\n{pasien['nama']} terdaftar sebagai {pasien['status']}.")
@@ -83,6 +85,7 @@ def tampilkan_rekap_harian():
   if not catatan_harian:
     print("\nBelum ada pasien yang diperiksa hari ini.")
     return
+
   print("\nRekap Pasien Hari Ini:")
   for p in catatan_harian:
     print(f"Nama: {p['nama']}, Umur: {p['umur']}, Status: {p['status']}, Biaya: {p.get('biaya', 'N/A')}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")
@@ -98,6 +101,7 @@ def tampilkan_antrian():
   if not antrian:
     print("\nTidak ada pasien dalam antrian.")
     return
+
   print("\nPasien dalam antrian:")
   for p in antrian:
     print(f"Nama: {p['nama']}, Umur: {p['umur']}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")

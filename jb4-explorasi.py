@@ -16,9 +16,9 @@ def tambah_siswa(daftar_siswa):
       return daftar_siswa
 
   try:
-    nilai = int(input("Masukkan nilai siswa: "))
+    nilai = float(input("Masukkan nilai siswa: "))
   except ValueError:
-    print("\nInput nilai tidak valid. Harap masukkan angka.") 
+    print("\nInput nilai tidak valid. Harap masukkan angka.")
 
   siswa_baru = {"nama": nama, "kelas": kelas, "nilai": nilai}
   daftar_siswa.append(siswa_baru)
@@ -36,7 +36,7 @@ def tampilkan_siswa(daftar_siswa):
   print("{:<15} {:<10} {:<5}".format("Nama", "Kelas", "Nilai"))
   print("-" * 33)
   for siswa in daftar_siswa:
-    print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
+    print("{:<15} {:<10} {:<5.2f}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
   print("-" * 33)
 
   back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
@@ -66,7 +66,7 @@ def cari_siswa(daftar_siswa, nama):
       print("-" * 33)
       print("{:<15} {:<10} {:<5}".format("Nama", "Kelas", "Nilai"))
       print("-" * 33)
-      print("{:<15} {:<10} {:<5}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
+      print("{:<15} {:<10} {:<5.2f}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
       print("-" * 33)
       back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
       if back == "" or back == "99":
@@ -91,7 +91,7 @@ def update_siswa(daftar_siswa, nama):
         daftar_siswa[i]["kelas"] = kelas_baru
       if nilai_baru:
         try:
-          daftar_siswa[i]["nilai"] = int(nilai_baru)
+          daftar_siswa[i]["nilai"] = float(nilai_baru)
         except ValueError:
           print("\nInput nilai tidak valid. Nilai tidak diubah.")
       print(f"\nData siswa dengan nama {nama} berhasil diperbarui.")

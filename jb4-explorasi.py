@@ -114,7 +114,7 @@ while True:
   print("2. Tampilkan Semua Siswa")
   print("3. Hapus Siswa")
   print("4. Cari Siswa")
-  print("5. Ganti Siswa")
+  print("5. Update Siswa")
   print("6. Hitung Rata-rata Nilai")
   print("0. Keluar")
 

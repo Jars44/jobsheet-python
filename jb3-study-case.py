@@ -21,18 +21,31 @@ def delay():
 # Menambahkan pasien baru ke dalam antrian.
 def daftar_pasien():
   nama = input("Masukkan nama pasien: ")
-  umur = int(input("Masukkan umur pasien: "))
+  try:
+    umur = int(input("Masukkan umur pasien: "))
+  except ValueError:
+    print("Input tidak valid. Umur harus berupa angka.")
+    return
+
   urgensi_input = input("Apakah pasien memiliki kondisi khusus (urgensi)? (y/n): ").lower()
   urgensi = "Ya" if urgensi_input == 'y' else "Tidak"
 
   print("Pilih dokter spesialis:")
   for i, dokter in enumerate(daftar_dokter_spesialis, start=1):
     print(f"{i}. {dokter}")
-  pilihan_dokter = int(input("\nMasukkan nomor dokter spesialis yang dipilih: (1-8) \n(ketik '0' untuk umum): "))
+  try:
+    pilihan_dokter = int(input("\nMasukkan nomor dokter spesialis yang dipilih: (1-8) \n(ketik '0' untuk umum): "))
+  except ValueError:
+    print("Pilihan tidak valid. Harap masukkan angka.")
+    return
+  
   if 1 <= pilihan_dokter <= len(daftar_dokter_spesialis):
     dokter = daftar_dokter_spesialis[pilihan_dokter - 1]
   elif pilihan_dokter == 0:
     dokter = "Umum"
+  else:
+    print("Pilihan tidak valid.")
+    return
 
   pasien_baru = {
     "nama": nama,
@@ -41,7 +54,7 @@ def daftar_pasien():
     "dokter": dokter
   }
 
-  if urgensi:
+  if urgensi == "Ya":
     antrian.insert(0, pasien_baru)  # Pasien dengan urgensi didahulukan
   else:
     antrian.append(pasien_baru)  # Pasien biasa masuk antrian di akhir

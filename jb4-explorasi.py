@@ -45,7 +45,7 @@ def tampilkan_siswa(daftar_siswa):
     delay()
     return daftar_siswa
 
-def hapus_siswa(daftar_siswa):
+def hapus_siswa(daftar_siswa, nama_dihapus):
   if not daftar_siswa:
     print("\nBelum ada data siswa.")
     delay()

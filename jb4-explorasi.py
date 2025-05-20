@@ -118,7 +118,7 @@ while True:
   print("6. Hitung Rata-rata Nilai")
   print("0. Keluar")
 
-  pilihan = input("\nMasukkan pilihan Anda: ")
+  pilihan = input("\nMasukkan pilihan Anda (1-6): ")
 
   if pilihan == "1":
     daftar_siswa = tambah_siswa(daftar_siswa)

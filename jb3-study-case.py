@@ -24,19 +24,19 @@ def daftar_pasien():
   try:
     umur = int(input("Masukkan umur pasien: "))
   except ValueError:
-    print("Input tidak valid. Umur harus berupa angka.")
+    print("\nInput tidak valid. Umur harus berupa angka.")
     return
 
   urgensi_input = input("Apakah pasien memiliki kondisi khusus (urgensi)? (y/n): ").lower()
   urgensi = "Ya" if urgensi_input == 'y' else "Tidak"
 
-  print("Pilih dokter spesialis:")
+  print("\nPilih dokter spesialis:")
   for i, dokter in enumerate(daftar_dokter_spesialis, start=1):
     print(f"{i}. {dokter}")
   try:
-    pilihan_dokter = int(input("\nMasukkan nomor dokter spesialis yang dipilih: (1-8) \n(ketik '0' untuk umum): "))
+    pilihan_dokter = int(input("Masukkan nomor dokter spesialis yang dipilih: (1-8) \n(ketik '0' untuk umum): "))
   except ValueError:
-    print("Pilihan tidak valid. Harap masukkan angka.")
+    print("\nPilihan tidak valid. Harap masukkan angka.")
     return
   
   if 1 <= pilihan_dokter <= len(daftar_dokter_spesialis):
@@ -44,7 +44,7 @@ def daftar_pasien():
   elif pilihan_dokter == 0:
     dokter = "Umum"
   else:
-    print("Pilihan tidak valid.")
+    print("\nPilihan tidak valid.")
     return
 
   pasien_baru = {
@@ -66,10 +66,12 @@ def daftar_pasien():
 def panggil_pasien():
   if not antrian:
     print("\nTidak ada pasien dalam antrian.")
+    delay()
     return
 
   pasien = antrian.pop(0)
   print(f"\nMemanggil {pasien['nama']} untuk pemeriksaan...")
+  delay()
   proses_pemeriksaan(pasien)
 
 # Memproses hasil pemeriksaan pasien dan mencatat status serta biaya.
@@ -104,10 +106,10 @@ def tampilkan_rekap_harian():
   col_widths = {
     "Nama": 15,
     "Umur": 5,
-    "Status": 12,
+    "Status": 13,
     "Biaya": 10,
     "Urgensi": 8,
-    "Dokter": 15
+    "Dokter": 20
   }
   total_width = sum(col_widths.values()) + len(col_widths) - 1  # spasi antar kolom
 
@@ -124,6 +126,7 @@ def tampilkan_rekap_harian():
       p.get('urgensi'),
       p.get('dokter', 'Umum'),
       **col_widths))
+  print("-" * total_width)
 
   back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
   if back == "" or back == "99":
@@ -135,6 +138,7 @@ def tampilkan_rekap_harian():
 def tampilkan_antrian():
   if not antrian:
     print("\nTidak ada pasien dalam antrian.")
+    delay()
     return
 
   print("\nPasien dalam antrian:")
@@ -161,6 +165,7 @@ def tampilkan_antrian():
       p.get('urgensi'),
       p.get('dokter', 'Umum'),
       **col_widths))
+  print("-" * total_width)
 
   back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
   if back == "" or back == "99":
@@ -194,6 +199,6 @@ def menu():
       print("Terima kasih telah menggunakan sistem ini.")
       break
     else:
-      print("Pilihan tidak valid, coba lagi.\n")
+      print("\nPilihan tidak valid, coba lagi.")
 
 menu()

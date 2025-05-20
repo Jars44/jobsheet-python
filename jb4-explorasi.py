@@ -33,10 +33,10 @@ def tampilkan_siswa(daftar_siswa):
 
   print("\nData Siswa:")
   print("-" * 33)
-  print("{:<15} {:<10} {:<5}".format("Nama", "Kelas", "Nilai"))
+  print("{:^15} {:^10} {:^5}".format("Nama", "Kelas", "Nilai"))
   print("-" * 33)
   for siswa in daftar_siswa:
-    print("{:<15} {:<10} {:<5.2f}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
+    print("{:^15} {:^10} {:^5.2f}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
   print("-" * 33)
 
   back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")

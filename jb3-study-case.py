@@ -101,7 +101,6 @@ def tampilkan_rekap_harian():
     return
 
   print("\nRekap Pasien Hari Ini:")
-  # Define consistent column widths
   col_widths = {
     "Nama": 15,
     "Umur": 5,
@@ -110,14 +109,12 @@ def tampilkan_rekap_harian():
     "Urgensi": 8,
     "Dokter": 15
   }
-  total_width = sum(col_widths.values()) + len(col_widths) - 1  # spasi anatar kolom
+  total_width = sum(col_widths.values()) + len(col_widths) - 1  # spasi antar kolom
 
   print("-" * total_width)
-  # Header row
   print("{:^{Nama}} {:^{Umur}} {:^{Status}} {:^{Biaya}} {:^{Urgensi}} {:^{Dokter}}".format(
     "Nama", "Umur", "Status", "Biaya", "Urgensi", "Dokter", **col_widths))
   print("-" * total_width)
-  # Data rows
   for p in catatan_harian:
     print("{:^{Nama}} {:^{Umur}} {:^{Status}} {:^{Biaya}} {:^{Urgensi}} {:^{Dokter}}".format(
       p['nama'],
@@ -141,8 +138,29 @@ def tampilkan_antrian():
     return
 
   print("\nPasien dalam antrian:")
+  col_widths = {
+  "Nama": 15,
+  "Umur": 5,
+  "Status": 12,
+  "Biaya": 10,
+  "Urgensi": 8,
+  "Dokter": 15
+  }
+  total_width = sum(col_widths.values()) + len(col_widths) - 1  # spasi antar kolom
+
+  print("-" * total_width)
+  print("{:^{Nama}} {:^{Umur}} {:^{Status}} {:^{Biaya}} {:^{Urgensi}} {:^{Dokter}}".format(
+    "Nama", "Umur", "Status", "Biaya", "Urgensi", "Dokter", **col_widths))
+  print("-" * total_width)
   for p in antrian:
-    print(f"Nama: {p['nama']}, Umur: {p['umur']}, Urgensi: {p.get('urgensi')}, Dokter: {p.get('dokter', 'Umum')}")
+    print("{:^{Nama}} {:^{Umur}} {:^{Status}} {:^{Biaya}} {:^{Urgensi}} {:^{Dokter}}".format(
+      p['nama'],
+      p['umur'],
+      p['status'],
+      p.get('biaya', 'N/A'),
+      p.get('urgensi'),
+      p.get('dokter', 'Umum'),
+      **col_widths))
 
   back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
   if back == "" or back == "99":

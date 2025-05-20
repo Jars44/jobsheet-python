@@ -200,5 +200,6 @@ def menu():
       break
     else:
       print("\nPilihan tidak valid, coba lagi.")
+      delay()
 
 menu()

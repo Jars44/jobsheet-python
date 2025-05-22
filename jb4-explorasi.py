@@ -123,7 +123,7 @@ while True:
     tampilkan_siswa(daftar_siswa)
   elif pilihan == "3":
     nama_dihapus = input("Masukkan nama siswa yang akan dihapus: ")
-    daftar_siswa = hapus_siswa(daftar_siswa)
+    daftar_siswa = hapus_siswa(daftar_siswa, nama_dihapus)
     delay()
   elif pilihan == "4":
     nama = input("Masukkan nama siswa: ")

@@ -3,7 +3,7 @@ import time
 daftar_siswa = []
 
 def delay():
-  time.sleep(1.5)
+  time.sleep(1)
 
 def tambah_siswa(daftar_siswa):
   nama = input("Masukkan nama siswa: ")
@@ -63,16 +63,12 @@ def cari_siswa(daftar_siswa, nama):
   for siswa in daftar_siswa:
     if siswa["nama"].lower() == nama.lower():
       print(f"\nSiswa dengan nama {nama} ditemukan:")
-      print("-" * 33)
-      print("{:^15} {:^10} {:^5}".format("Nama", "Kelas", "Nilai"))
-      print("-" * 33)
-      print("{:^15} {:^10} {:^5.2f}".format(siswa["nama"], siswa["kelas"], siswa["nilai"]))
-      print("-" * 33)
-      back = input("\nTekan Enter untuk kembali ke menu utama atau ketik '99' untuk kembali: ")
-      if back == "" or back == "99":
-        print("Kembali ke menu utama...")
-        delay()
-        return daftar_siswa
+      print(f"nama: {siswa['nama']}")
+      print(f"kelas: {siswa['kelas']}")
+      print(f"nilai: {siswa['nilai']:.2f}")
+
+      delay()
+      return daftar_siswa
   print(f"\nSiswa dengan nama {nama} tidak ditemukan.")
   return daftar_siswa
 

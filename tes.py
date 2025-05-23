@@ -53,9 +53,9 @@ class Game:
                         self.item_collected = True
                         print("💎 Diamond berhasil diambil!")
                     self.map[row][col] = 'h'
-                elif self.map == 'x':
+                elif self.map[row][col] == 'x':
                     print("Tembok! tidak bisa lewat")
-                elif self.map == 'g':
+                elif self.map[row][col] == 'g':
                     print("Menang!")
             else:
                 self.died = True
@@ -64,27 +64,25 @@ class Game:
 
         self.hero_pos = (row, col)
 
-def pilihan():
+# Simulasi permainan
+game = Game()
+while True:
+    game.print_map()
+    
     print("1. Kiri")
     print("2. Kanan")
     print("3. Atas")
     print("4. Bawah")
 
-    if pilihan == 1:
+    pilihan = input("\nPilih arah: (1-4): ")
+    
+    if pilihan == "1":
         game.move("left")
-    elif pilihan == 2:
+    elif pilihan == "2":
         game.move("right")
-    elif pilihan == 3:
+    elif pilihan == "3":
         game.move("up")
-    elif pilihan == 4:
+    elif pilihan == "4":
         game.move("down")
     else:
         print("\nPilihan tidak valid")
-
-
-# Simulasi permainan
-while True:
-    game = Game()
-    game.print_map()
-    pilihan()
-    pilih = input("\nPilih arah: (1-4)")

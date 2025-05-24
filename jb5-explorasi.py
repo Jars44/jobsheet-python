@@ -7,17 +7,6 @@ class hero:
     self.position = position
     self.inventory = inventory
 
-  def move(self, right, left, up, down):
-    if right == True:
-      self.position = self.position = x + 5
-    elif left == True:
-      self.position = self.position - 5
-    elif up == True:
-      self.position = self.position + 5
-    elif down == True:
-      self.position = self.position - 5
-      
-
   def attack(self):
     pass
 

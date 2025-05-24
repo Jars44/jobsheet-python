@@ -1,6 +1,3 @@
-# Re-inisialisasi karena environment reset
-
-# Representasi game sederhana berdasarkan deskripsi user
 class Game:
     def __init__(self):
         self.map = [

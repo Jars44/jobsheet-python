@@ -59,11 +59,15 @@ def who_am_i():
 
 who_am_i()
 
+print("\n")
+
 #adding in parameters
 def add_one_hundread(num):
   print(num + 100)
 
 add_one_hundread(100)
+
+print("\n")
 
 #addition in multiple parameters
 def add(x,y):
@@ -72,11 +76,15 @@ def add(x,y):
 add(7,7)
 add(305,207)
 
+print("\n")
+
 #using return
 def multiply(x,y):
   return x + y
 
 print(multiply(7,7))
+
+print("\n")
 
 def square_root(x):
   return x ** .5
@@ -97,6 +105,8 @@ print(type(bool1))
 
 bool5 = "True"
 print(type(bool5))
+
+print("\n")
 
 #relational and boolean operators
 greater_than = 7 > 5
@@ -124,6 +134,8 @@ def soda(money):
 
 print(soda(3))
 print(soda(1))
+
+print("\n")
 
 def alcohol(age,money):
   if (age >= 21) and (money >= 5):
@@ -180,6 +192,8 @@ print("for loop - start to finish iterate:")
 vegetables = ["apple","orange","watermelon"]
 for x in vegetables:
   print(x)
+
+print("\n")
 
 print("while loop - execute as long as true:")
 i = 1

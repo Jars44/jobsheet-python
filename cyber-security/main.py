@@ -63,7 +63,7 @@ who_am_i()
 def add_one_hundread(num):
   print(num + 100)
 
-add_one_hundread()
+add_one_hundread(100)
 
 #addition in multiple parameters
 def add(x,y):
@@ -72,3 +72,30 @@ def add(x,y):
 add(7,7)
 add(305,207)
 
+#using return
+def multiply(x,y):
+  return x + y
+
+print(multiply(7,7))
+
+def square_root(x):
+  return x ** .5
+
+print(square_root(64))
+
+print("\n")
+
+#boolean expression (True or False)
+print("boolean expression:")
+bool1 = True
+bool2 = 3 * 3 == 9
+bool3 = False
+bool4 = 3 * 3 != 9
+
+print(bool1,bool2,bool3,bool4)
+print(type(bool1))
+
+bool5 = "True"
+print(type(bool5))
+
+#relational and boolean operators

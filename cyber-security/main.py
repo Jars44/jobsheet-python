@@ -141,3 +141,30 @@ print(alcohol(20,4))
 
 print("\n")
 
+#lists
+print("list have bracket:")
+movies = ["when harry met sally","the hangover","the perks of being a wallflower",'the exorcist']
+
+print(movies[0])
+print(movies[0:3])
+print(movies[1])
+print(movies[:1])
+print(movies[-1])
+print(len(movies))
+
+movies.append("jaws")
+print(movies)
+
+movies.pop()
+print(movies)
+
+movies.pop(1)
+print(movies)
+
+movies = ["when harry met sally","the hangover","the perks of being a wallflower",'the exorcist']
+person = ["john","doe","leah"]
+combined = zip(movies,person)
+print(list(combined))
+
+print("\n")
+

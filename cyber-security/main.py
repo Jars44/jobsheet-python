@@ -99,3 +99,19 @@ bool5 = "True"
 print(type(bool5))
 
 #relational and boolean operators
+greater_than = 7 > 5
+less_than = 7 < 10
+greater_than_equal_to = 7 >= 7
+less_than_equal_to = 7 <= 7
+
+print(greater_than,less_than,greater_than_equal_to,less_than_equal_to)
+
+test_and = (7 > 5) and (5 < 7)
+test_or = (7 > 5) or (5 < 7)
+test_not = not True
+
+print(test_and)
+
+print("\n")
+
+#conditional statement

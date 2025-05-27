@@ -168,3 +168,21 @@ print(list(combined))
 
 print("\n")
 
+#tuples
+print("tuple have parenthese and cannot change:")
+grades = ("a","b","c","d","f")
+print(grades[1])
+
+print("\n")
+
+#looping
+print("for loop - start to finish iterate:")
+vegetables = ["apple","orange","watermelon"]
+for x in vegetables:
+  print(x)
+
+print("while loop - execute as long as true:")
+i = 1
+while i < 10:
+  print(i)
+  i += 1

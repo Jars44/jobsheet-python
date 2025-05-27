@@ -115,3 +115,29 @@ print(test_and)
 print("\n")
 
 #conditional statement
+print("conditional statement:")
+def soda(money):
+  if money >= 2:
+    return "You can buy a soda."
+  else:
+    "no soda for you."
+
+print(soda(3))
+print(soda(1))
+
+def alcohol(age,money):
+  if (age >= 21) and (money >= 5):
+    return "You can buy a beer."
+  elif (age >= 21) and (money < 5):
+    return "comeback with more money."
+  elif (age < 21) and (money >= 5):
+    return "nice try kid."
+  else:
+    return "no beer for you."
+
+print(alcohol(21,5))
+print(alcohol(21,4))
+print(alcohol(20,4))
+
+print("\n")
+

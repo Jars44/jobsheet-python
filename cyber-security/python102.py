@@ -82,3 +82,11 @@ print(drinks)
 print(drinks.get("white russians"))
 print(drinks.get("martini"))
 print(drinks["white russians"])
+
+# list and dictionaries
+movies = ["when harry meet sally", "the hangover", "the perks of being wallflower", "the exorcist"]
+person = ["heath", "bob", "leah", "jeff"]
+combined = zip(movies, person)
+movies_dictionary = {key: value for key, value in combined}
+
+print(movies_dictionary)

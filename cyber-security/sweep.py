@@ -6,7 +6,7 @@ import os
 
 def write_result(filename, ping):
     with open(filename, "w") as f:
-        f.write(f"start time {datetime.datetime.now()}\n")
+        f.write(f"start time {datetime.datetime.now()}\n\n")
         for result in ping:
             f.write(result)
         f.write(f"\nend time {datetime.datetime.now()}")

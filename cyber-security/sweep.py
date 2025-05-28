@@ -22,8 +22,8 @@ def main(subnet, filename):
 
 def parse_argument():
   parser = argparse.ArgumentParser(usage='%(prog)s [option] <subnet>',
-                                   description='ip checker',
-                                   epilog="python ipscanner.py 192.168.1 -f somefile.txt")
+                                  description='ip checker',
+                                  epilog="python ipscanner.py 192.168.1 -f somefile.txt")
   parser.add_argument('subnet', type=str, help='the subnet you want to ping')
   parser.add_argument('-f', '--filename', type=str, help='the filename')
   args = parser.parse_args()
@@ -38,4 +38,4 @@ def parse_argument():
   return args.subnet, args.filename
 
 if __name__ == "__main__":
-  main(parse_argument)
+  main(*parse_argument())

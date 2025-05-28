@@ -62,3 +62,23 @@ print(favourite_book("the great gatsby", "f. scoot fitzgerald"))
 
 new_line()
 
+# dictionaries
+print("dictionaries are keys and value:")
+drinks = {"white russians": 7, "old fashion": 10, "lemon drop": 8, "buttery nipple": 6} # drink is key, price is value
+print(drinks)
+
+employees = {"finance": ["bob", "linda", "tina"], "it": ["gene", "louise", "teddy"], "hr": ["jimmy jr.", "mort"]}
+print(employees)
+
+employees['legal'] = ["mr frond"] # add new key: value pair
+print(employees)
+
+employees.update({"sales": ["andie", "ollie"]})
+print(employees)
+
+drinks['white russians'] = 8
+print(drinks)
+
+print(drinks.get("white russians"))
+print(drinks.get("martini"))
+print(drinks["white russians"])

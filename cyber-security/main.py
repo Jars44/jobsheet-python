@@ -70,7 +70,7 @@ add_one_hundread(100)
 print("\n")
 
 #addition in multiple parameters
-def add(x,y):
+def add(x, y):
   print(x + y)
 
 add(7,7)
@@ -79,7 +79,7 @@ add(305,207)
 print("\n")
 
 #using return
-def multiply(x,y):
+def multiply(x, y):
   return x + y
 
 print(multiply(7,7))
@@ -100,7 +100,7 @@ bool2 = 3 * 3 == 9
 bool3 = False
 bool4 = 3 * 3 != 9
 
-print(bool1,bool2,bool3,bool4)
+print(bool1, bool2, bool3, bool4)
 print(type(bool1))
 
 bool5 = "True"
@@ -114,7 +114,7 @@ less_than = 7 < 10
 greater_than_equal_to = 7 >= 7
 less_than_equal_to = 7 <= 7
 
-print(greater_than,less_than,greater_than_equal_to,less_than_equal_to)
+print(greater_than, less_than, greater_than_equal_to, less_than_equal_to)
 
 test_and = (7 > 5) and (5 < 7)
 test_or = (7 > 5) or (5 < 7)
@@ -137,7 +137,7 @@ print(soda(1))
 
 print("\n")
 
-def alcohol(age,money):
+def alcohol(age, money):
   if (age >= 21) and (money >= 5):
     return "You can buy a beer."
   elif (age >= 21) and (money < 5):

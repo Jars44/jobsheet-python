@@ -19,7 +19,7 @@ my_name = "john"
 print(my_name[0]) # first initial
 print(my_name[-1]) # last letter
 
-sentence = "this is a sentence."
+sentence = "\nthis is a sentence."
 
 print(sentence[:4]) # first word
 print(sentence[-9:-1]) # last word
@@ -31,7 +31,7 @@ sentence_join = ' '.join(sentence_split)
 print(sentence_join)
 print('\n'.join(sentence_split))
 
-quoteception = "i said, 'give me all the money'"
+quoteception = "\ni said, 'give me all the money'"
 print(quoteception)
 
 quoteception = "i said, \"give me all the money\""
@@ -52,10 +52,10 @@ print(full_name.replace("ohn", "john"))
 print(full_name.find("doe"))
 
 movie = "the hangover"
-print("my favourite movie is {}.".format(movie))
+print("\nmy favourite movie is {}.".format(movie))
 
 def favourite_book(title, author):
-    fav = "my favourite book is \"{}\", which is written by {}.".format(title, author)
+    fav = "\nmy favourite book is \"{}\", which is written by {}.".format(title, author)
     return fav
 
 print(favourite_book("the great gatsby", "f. scoot fitzgerald"))
@@ -67,6 +67,8 @@ print("dictionaries are keys and value:")
 drinks = {"white russians": 7, "old fashion": 10, "lemon drop": 8, "buttery nipple": 6} # drink is key, price is value
 print(drinks)
 
+new_line()
+
 employees = {"finance": ["bob", "linda", "tina"], "it": ["gene", "louise", "teddy"], "hr": ["jimmy jr.", "mort"]}
 print(employees)
 
@@ -76,12 +78,16 @@ print(employees)
 employees.update({"sales": ["andie", "ollie"]})
 print(employees)
 
+new_line()
+
 drinks['white russians'] = 8
 print(drinks)
 
 print(drinks.get("white russians"))
 print(drinks.get("martini"))
 print(drinks["white russians"])
+
+new_line()
 
 # list and dictionaries
 movies = ["when harry meet sally", "the hangover", "the perks of being wallflower", "the exorcist"]

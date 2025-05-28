@@ -1,21 +1,22 @@
 import subprocess
 import datetime
 import re
-
 import argparse
+import os
 
 def write_result(filename, ping):
-    with open(filename, "W") as f:
-        f.write(f"start time {datetime.datetime.now()}")
+    with open(filename, "w") as f:
+        f.write(f"start time {datetime.datetime.now()}\n")
         for result in ping:
             f.write(result)
-        f.write(f"end time {datetime.datetime.now()}")
+        f.write(f"\nend time {datetime.datetime.now()}")
 
 def ping_subnet(subnet):
     for addr in range(1, 255):
-        yield subprocess.Popen(["ping", f"{subnet}.{addr}", "-n", "1"], stdout=subprocess.PIPE) \
-                        .stdout.read()                                                          \
-                        .decode()
+        try:
+            yield subprocess.check_output(["ping", f"{subnet}.{addr}", "-n", "1"]).decode()
+        except subprocess.CalledProcessError as e:
+            yield f"Error pinging {subnet}.{addr}: {e}\n"
 
 def main(subnet, filename):
     write_result(filename, ping_subnet(subnet))
@@ -34,6 +35,12 @@ def parse_argument():
 
     if " " in args.filename:
         parser.error("there cannot be whitespace in the namefile")
+
+    if not args.filename.endswith(".txt"):
+        parser.error("filename must end with .txt")
+
+    if os.path.exists(args.filename):
+        parser.error("file already exists")
 
     return args.subnet, args.filename
 

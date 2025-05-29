@@ -1,41 +1,41 @@
 #!/bin/python
 
-#print string
+# print string
 print("string and things:")
 print("hello world!")
 print("""hello, this is
       multiple line string""")
 print("this is "+" a string")
 
-print("\n") #new line
+print("\n") # new line
 
-#maths
+# maths
 print("math time:")
-print(50 + 50) #addition
-print(50 - 50) #subtract
-print(50 * 50) #multiply
-print(50 / 50) #divide
-print(50 + 50 - 50 * 50 / 50) #PEMDAS
-print(50 % 6) #modulus
-print(50 // 6) #number without leftover
+print(50 + 50) # addition
+print(50 - 50) # subtract
+print(50 * 50) # multiply
+print(50 / 50) # divide
+print(50 + 50 - 50 * 50 / 50) # PEMDAS
+print(50 % 6) # modulus
+print(50 // 6) # number without leftover
 
 print("\n")
 
-#variable & method
+# variable & method
 print("fun with variable and method:")
 quote = "I love python"
-print(len(quote)) #length
-print(quote.lower()) #lowercase
-print(quote.upper()) #uppercase
-print(quote.capitalize()) #capitalize first letter
+print(len(quote)) # length
+print(quote.lower()) # lowercase
+print(quote.upper()) # uppercase
+print(quote.capitalize()) # capitalize first letter
 print(quote.title())
 
 name = "John" 
-age = 29 #int int(29)
-gpa = 3.7 #float float(3.7)
+age = 29 # int int(29)
+gpa = 3.7 # float float(3.7)
 
 print(int(age))
-print(int(29.9)) #does not round
+print(int(29.9)) # does not round
 
 print("my name is " + name + " and i am" + str(age) + "years old")
 
@@ -50,7 +50,7 @@ print(age)
 
 print("\n")
 
-#function
+# function
 print("now, some function:")
 def who_am_i():
   name = "John"
@@ -61,7 +61,7 @@ who_am_i()
 
 print("\n")
 
-#adding in parameters
+# adding in parameters
 def add_one_hundread(num):
   print(num + 100)
 
@@ -69,7 +69,7 @@ add_one_hundread(100)
 
 print("\n")
 
-#addition in multiple parameters
+# addition in multiple parameters
 def add(x, y):
   print(x + y)
 
@@ -78,7 +78,7 @@ add(305,207)
 
 print("\n")
 
-#using return
+# using return
 def multiply(x, y):
   return x + y
 
@@ -93,7 +93,7 @@ print(square_root(64))
 
 print("\n")
 
-#boolean expression (True or False)
+# boolean expression (True or False)
 print("boolean expression:")
 bool1 = True
 bool2 = 3 * 3 == 9
@@ -108,7 +108,7 @@ print(type(bool5))
 
 print("\n")
 
-#relational and boolean operators
+# relational and boolean operators
 greater_than = 7 > 5
 less_than = 7 < 10
 greater_than_equal_to = 7 >= 7
@@ -124,7 +124,7 @@ print(test_and)
 
 print("\n")
 
-#conditional statement
+# conditional statement
 print("conditional statement:")
 def soda(money):
   if money >= 2:
@@ -153,7 +153,7 @@ print(alcohol(20,4))
 
 print("\n")
 
-#lists
+# lists
 print("list have bracket:")
 movies = ["when harry met sally","the hangover","the perks of being a wallflower",'the exorcist']
 
@@ -180,14 +180,14 @@ print(list(combined))
 
 print("\n")
 
-#tuples
+# tuples
 print("tuple have parenthese and cannot change:")
 grades = ("a","b","c","d","f")
 print(grades[1])
 
 print("\n")
 
-#looping
+# looping
 print("for loop - start to finish iterate:")
 vegetables = ["apple","orange","watermelon"]
 for x in vegetables:

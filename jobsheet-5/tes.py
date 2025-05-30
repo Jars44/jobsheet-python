@@ -1,85 +1,100 @@
-class Game:
+import pygame
+import sys
+import random
+
+# Inisialisasi pygame
+pygame.init()
+
+# Ukuran layar
+WIDTH, HEIGHT = 800, 480
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("CodeCombat GUI Simulation")
+
+# Warna
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+GREEN = (0, 255, 0)
+RED = (255, 0, 0)
+GOLD = (255, 215, 0)
+
+# Font
+font = pygame.font.SysFont(None, 28)
+
+# Clock
+clock = pygame.time.Clock()
+
+# Class Karakter
+class Hero:
     def __init__(self):
-        self.map = [
-            ['x', '#', 'x', '#', 'x'],
-            ['#', 'h', ' ', 't', '#'],
-            ['x', '#', 'x', ' ', 'x'],
-            ['g', 'i', ' ', 'i', '#'],
-            ['x', '#', 'x', '#', 'x'],
-        ]
-        self.hero_pos = (1, 1)  # baris, kolom
-        self.item_collected = False
-        self.died = False
+        self.rect = pygame.Rect(50, 400, 40, 40)
+        self.health = 100
+        self.gold = 0
 
-    def print_map(self):
-        for row in self.map:
-            print("".join(f"[{c}]" for c in row))
-        print()
+    def move(self, dx):
+        self.rect.x += dx
+        self.rect.x = max(0, min(WIDTH - self.rect.width, self.rect.x))
 
-    def move(self, direction):
-        if self.died:
-            print("Game over! Restart game to try again.")
-            return
+    def attack(self, enemy):
+        if self.rect.colliderect(enemy.rect):
+            enemy.health -= 10
 
-        move_offset = {
-            'up': (-1, 0),
-            'down': (1, 0),
-            'left': (0, -1),
-            'right': (0, 1),
-        }
+    def collect(self, coin):
+        if self.rect.colliderect(coin.rect):
+            self.gold += coin.value
+            return True
+        return False
 
-        if direction not in move_offset:
-            print("Arah tidak dikenali.")
-            return
+class Enemy:
+    def __init__(self, x):
+        self.rect = pygame.Rect(x, 400, 40, 40)
+        self.health = 50
 
-        row, col = self.hero_pos
-        dr, dc = move_offset[direction]
+class Coin:
+    def __init__(self, x):
+        self.rect = pygame.Rect(x, 420, 20, 20)
+        self.value = 10
 
-        # Hero berjalan 2 langkah ke titik t
-        for step in range(2):
-            new_row, new_col = row + dr, col + dc
-            if 0 <= new_row < len(self.map) and 0 <= new_col < len(self.map[0]):
-                if self.map[new_row][new_col] == '#':
-                    self.died = True
-                    print("💀 Hero menabrak duri! Game over.")
-                    return
-                elif self.map[new_row][new_col] in [' ', 't', 'i']:
-                    self.map[row][col] = ' '
-                    row, col = new_row, new_col
-                    if self.map[row][col] == 'i':
-                        self.item_collected = True
-                        print("💎 Diamond berhasil diambil!")
-                    self.map[row][col] = 'h'
-                elif self.map[row][col] == 'x':
-                    print("Tembok! tidak bisa lewat")
-                elif self.map[row][col] == 'g':
-                    print("Menang!")
-            else:
-                self.died = True
-                print("💀 Hero keluar dari peta! Game over.")
-                return
+# Buat objek
+hero = Hero()
+enemy = Enemy(400)
+coin = Coin(random.randint(100, 700))
 
-        self.hero_pos = (row, col)
+# Game loop
+running = True
+while running:
+    screen.fill(WHITE)
 
-# Simulasi permainan
-game = Game()
-while True:
-    game.print_map()
-    
-    print("1. Kiri")
-    print("2. Kanan")
-    print("3. Atas")
-    print("4. Bawah")
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-    pilihan = input("\nPilih arah: (1-4): ")
-    
-    if pilihan == "1":
-        game.move("left")
-    elif pilihan == "2":
-        game.move("right")
-    elif pilihan == "3":
-        game.move("up")
-    elif pilihan == "4":
-        game.move("down")
-    else:
-        print("\nPilihan tidak valid")
+    # Kontrol
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]:
+        hero.move(-5)
+    if keys[pygame.K_RIGHT]:
+        hero.move(5)
+    if keys[pygame.K_SPACE]:
+        hero.attack(enemy)
+        if hero.collect(coin):
+            coin = Coin(random.randint(100, 700))
+
+    # Gambar objek
+    pygame.draw.rect(screen, BLACK, hero.rect)
+    if enemy.health > 0:
+        pygame.draw.rect(screen, RED, enemy.rect)
+    pygame.draw.rect(screen, GOLD, coin.rect)
+
+    # Info teks
+    status_text = font.render(f"HP: {hero.health} | Gold: {hero.gold} | Enemy HP: {enemy.health}", True, BLACK)
+    screen.blit(status_text, (20, 20))
+
+    if enemy.health <= 0:
+        win_text = font.render("Enemy defeated!", True, GREEN)
+        screen.blit(win_text, (WIDTH // 2 - 80, 60))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()

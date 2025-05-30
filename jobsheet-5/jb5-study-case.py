@@ -1,11 +1,11 @@
 import time
 
 class Hero:
-    def __init__(self, name):
+    def __init__(self, name, health, coin, position):
         self.name = name
-        self.health = 100
-        self.coin = 0
-        self.position = [0, 0]  # [x, y]
+        self.health = health
+        self.coin = coin
+        self.position = position  # [x, y]
 
     def move_right(self):
         self.position[0] += 1
@@ -48,9 +48,9 @@ class Hero:
             print(f"{self.name} telah gugur!")
 
 class Enemy:
-    def __init__(self, name, position):
+    def __init__(self, name, health, position):
         self.name = name
-        self.health = 100
+        self.health = health
         self.position = position
 
     def attack_hero(self, hero):
@@ -60,11 +60,11 @@ class Enemy:
 class Coin:
     def __init__(self, value, position):
         self.value = value
-        self.posisi = position
+        self.position = position  
 
 # Inisialisasi permainan
-hero = Hero("Anya")
-enemy = Enemy("Raksasa", [2, 1])
+hero = Hero("Anya", 100, 0, [0, 0])
+enemy = Enemy("Treg", 100, [2, 1])
 coin = Coin(10, [1, 0])
 
 # Gerakan karakter
@@ -78,7 +78,7 @@ hero.move_up()     # [1, 1]
 time.sleep(1)
 
 hero.move_right()    # [2, 1]
-print(f"(hero) ragu untuk menyerang...")
+print("Anya ragu untuk menyerang...")
 time.sleep(2)
 
 enemy.attack_hero(hero)
@@ -88,7 +88,7 @@ time.sleep(1)
 hero.attack(enemy)
 time.sleep(1)
 
-# Jika musuh masih hidup, musuh menyerang lagi
+# Jika musuh masih hidup, musuh menyerang balik
 if enemy.health > 0:
     print("Musuh masih hidup dan menyerang balik!")
     time.sleep(1)
